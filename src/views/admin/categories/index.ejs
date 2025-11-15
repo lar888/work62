@@ -1,0 +1,79 @@
+<section class="content-header">
+	<div class="container-fluid">
+		<div class="row mb-2">
+			<div class="col-sm-6">
+				<h1>Список категорій</h1>
+			</div>
+			<div class="col-sm-6">
+				<ol class="breadcrumb float-sm-right">
+					<li class="breadcrumb-item"><a href="/admin">Головна</a></li>
+					<li class="breadcrumb-item active">Список категорій</li>
+				</ol>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section class="content">
+	<div class="container-fluid">
+		<div class="row">
+			<div class="col-md-12">
+				<div class="card">
+					<div class="card-body table-responsive p-0">
+						<table class="table table-bordered table-hover">
+							<thead>
+								<tr>
+									<th>ID</th>
+									<th>Категорія</th>
+									<th>Дії</th>
+								</tr>
+							</thead>
+							<tbody>
+								<% if (categories && categories.length> 0) { %>
+									<% categories.forEach(category=> { %>
+										<tr>
+											<td>
+												<%= category.id %>
+											</td>
+											<td>
+												<%= category.title %>
+											</td>
+											<td>
+												<!-- View -->
+												<a href="/admin/categories/<%= category.id %>" class="mr-2">
+													<i class="fa fa-eye text-primary"></i>
+												</a>
+
+												<!-- Edit -->
+												<a href="/admin/categories/<%= category.id %>/edit" class="mr-2">
+													<i class="fa fa-fw fa-edit"></i>
+												</a>
+
+												<!-- Delete -->
+												<form action="/admin/categories/<%= category.id %>?_method=DELETE" method="POST"
+													style="display:inline;"
+													onsubmit="return confirm('Ви впевнені, що хочете видалити цю категорію?')">
+
+													<button type="submit" class="btn btn-link p-0 delete-btn">
+														<i class="fas fa-times text-danger"></i>
+													</button>
+												</form>
+											</td>
+
+										</tr>
+										<% }) %>
+											<% } else { %>
+												<tr>
+													<td colspan="4" class="text-center text-muted">
+														Немає категорій
+													</td>
+												</tr>
+												<% } %>
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>

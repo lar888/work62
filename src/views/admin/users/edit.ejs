@@ -1,0 +1,82 @@
+<section class="content-header">
+	<div class="container-fluid">
+		<div class="row mb-2">
+			<div class="col-sm-6">
+				<h1>Редагувати учасника команди "<%= user?.member %>"</h1>
+			</div>
+			<div class="col-sm-6">
+				<ol class="breadcrumb float-sm-right">
+					<li class="breadcrumb-item"><a href="/admin">Головна</a></li>
+					<li class="breadcrumb-item"><a href="/admin/users">Список учасників команди</a></li>
+					<li class="breadcrumb-item active">Редагувати</li>
+				</ol>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section class="content">
+	<div class="container-fluid">
+		<div class="row">
+			<div class="col-md-12">
+				<div class="card">
+
+					<!-- ✅ use /admin/users/:id as action -->
+					<form action="/admin/users/<%= user.id %>?_method=PUT" method="POST" id="formValidate">
+						<div class="card-body">
+
+							<!-- Назва -->
+							<div class="form-group">
+								<label for="member">Учасник команди</label>
+								<input type="text" name="member" class="form-control" id="member" value="<%= user?.member || '' %>"
+									required>
+							</div>
+
+							<!-- Опис -->
+							<div class="form-group">
+								<label for="description">Опис</label>
+								<textarea name="description" class="form-control" id="description" rows="3"
+									required><%= user?.description || '' %></textarea>
+							</div>
+
+							<!-- Зображення -->
+							<div class="form-group">
+								<div class="row">
+									<div class="col-md-4">
+										<div class="card card-danger file-upload">
+											<div class="card-header">
+												<h3 class="card-title">Базове зображення</h3>
+											</div>
+											<div class="card-body text-center">
+												<div id="single" class="btn btn-success" data-url="/users/add-image" data-name="single">
+													Вибрати файл
+												</div>
+												<p><small>Рекомендовані розміри: 640x480</small></p>
+												<div class="single">
+													<% if (user?.image) { %>
+														<img src="<%= user.image %>" alt="" style="max-height: 150px; cursor: pointer;">
+														<% } %>
+												</div>
+											</div>
+											<div class="overlay">
+												<i class="fas fa-2x fa-sync-alt fa-spin"></i>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<!-- Hidden field -->
+							<input type="hidden" name="image" id="image" value="<%= user?.image || '' %>" />
+
+							<div class="card-footer d-flex align-items-center">
+								<button type="submit" class="btn btn-primary">Оновити</button>
+								<a href="/admin/users" class="btn btn-secondary ml-auto">Скасувати</a>
+							</div>
+					</form>
+
+				</div>
+			</div>
+		</div>
+	</div>
+</section>

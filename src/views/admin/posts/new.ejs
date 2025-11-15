@@ -1,0 +1,131 @@
+<section class="content-header">
+	<div class="container-fluid">
+		<div class="row mb-2">
+			<div class="col-sm-6">
+				<h1>Нова стаття</h1>
+			</div>
+			<div class="col-sm-6">
+				<ol class="breadcrumb float-sm-right">
+					<li class="breadcrumb-item"><a href="/admin">Головна</a></li>
+					<li class="breadcrumb-item"><a href="/admin/posts">Список статей</a></li>
+					<li class="breadcrumb-item active">Нова стаття</li>
+				</ol>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section class="content">
+	<div class="container-fluid">
+		<div class="row">
+			<div class="col-md-12">
+				<div class="card">
+
+					<!-- ✅ fixed form action and enctype -->
+					<form action="/admin/posts" method="POST" id="formValidate" class="add-category">
+						<div class="card-body">
+
+							<!-- Назва -->
+							<div class="form-group">
+								<label for="title">Назва</label>
+								<input type="text" name="title" class="form-control" id="title" placeholder="Назва"
+									value="<%= post?.title || '' %>" required>
+							</div>
+
+							<!-- Категорія -->
+							<div class="form-group">
+								<label for="category_id">Категорія</label>
+								<select name="category" id="category_id" class="form-control" required>
+									<option value="">Оберіть категорію</option>
+									<% if (categories && categories.length) { %>
+										<% categories.forEach(category=> { %>
+											<option value="<%= category.title %>" <%=post?.category===category.title ? 'selected' : '' %>>
+												<%= category.title %>
+											</option>
+											<% }) %>
+												<% } %>
+								</select>
+							</div>
+
+							<!-- Теги -->
+							<div class="form-group">
+								<label for="tags">Теги</label>
+								<select name="tags" id="tags" class="form-control" multiple required>
+									<% if (tags && tags.length) { %>
+										<% tags.forEach(tag=> { %>
+											<option value="<%= tag.title %>" <%=post?.tags?.includes(tag.title) ? 'selected' : '' %>>
+												<%= tag.title %>
+											</option>
+											<% }) %>
+												<% } %>
+								</select>
+								<small class="form-text text-muted">
+									Утримуйте Ctrl (Cmd) для вибору кількох тегів
+								</small>
+							</div>
+
+							<!-- Опис -->
+							<div class="form-group">
+								<label for="description">Опис</label>
+								<textarea name="description" class="form-control" id="description" placeholder="Опис ..." rows="3"
+									required><%= post?.description || '' %></textarea>
+							</div>
+
+							<!-- Завантаження зображення (AjaxUpload) -->
+							<div class="form-group">
+								<div class="row">
+									<div class="col-md-4">
+										<div class="card card-danger file-upload">
+											<div class="card-header">
+												<h3 class="card-title">Базове зображення</h3>
+											</div>
+											<div class="card-body text-center">
+												<div id="single" class="btn btn-success" data-url="/posts/add-image" data-name="single">
+													Вибрати файл
+												</div>
+												<p><small>Рекомендовані розміри: 640x480</small></p>
+												<div class="single">
+													<% if (post?.image) { %>
+														<img src="<%= post.image %>" alt="" style="max-height: 150px; cursor: pointer;">
+														<% } %>
+												</div>
+											</div>
+											<div class="overlay">
+												<i class="fas fa-2x fa-sync-alt fa-spin"></i>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<!-- Рік -->
+							<div class="form-group">
+								<label for="year">Рік написання</label>
+								<input type="number" name="year" class="form-control" id="year" placeholder="2024" min="1900" max="2099"
+									value="<%= post?.year || '' %>" required>
+							</div>
+
+							<!-- Обране -->
+							<div class="form-group form-check">
+								<input type="checkbox" class="form-check-input" id="selected" name="selected" <%=post?.selected
+									? 'checked' : '' %>>
+								<label class="form-check-label" for="selected">
+									Показувати серед обраних публікацій
+								</label>
+							</div>
+
+						</div>
+
+						<!-- ✅ Hidden field to store uploaded file name -->
+						<input type="hidden" name="image" id="image" />
+
+						<div class="card-footer">
+							<button type="submit" class="btn btn-success">Додати</button>
+						</div>
+					</form>
+
+				</div>
+			</div>
+		</div>
+	</div>
+</section>

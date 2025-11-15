@@ -1,0 +1,80 @@
+<section class="content-header">
+	<div class="container-fluid">
+		<div class="row mb-2">
+			<div class="col-sm-6">
+				<h1>
+					<%= news.date %>
+				</h1>
+			</div>
+			<div class="col-sm-6">
+				<ol class="breadcrumb float-sm-right">
+					<li class="breadcrumb-item"><a href="/admin">Головна</a></li>
+					<li class="breadcrumb-item"><a href="/admin/news">Список новин</a></li>
+					<li class="breadcrumb-item active">
+						<%= news.date %>
+					</li>
+				</ol>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section class="content">
+	<div class="container-fluid">
+		<div class="row">
+			<div class="col-md-12">
+				<div class="card">
+					<div class="card-body">
+
+						<!-- Дата -->
+						<div class="form-group">
+							<label>Дата</label>
+							<input type="text" class="form-control" value="<%= news.date %>" readonly>
+						</div>
+
+						<!-- Опис -->
+						<div class="form-group">
+							<label>Опис</label>
+							<textarea class="form-control" rows="5" readonly><%= news.description %></textarea>
+						</div>
+
+						<!-- Зображення -->
+						<div class="form-group">
+							<label>Зображення</label>
+							<% if (news.image) { %>
+								<div class="mt-2">
+									<img src="<%= news.image %>" alt="<%= news.member %>" style="max-height: 200px; border-radius: 8px;">
+								</div>
+								<% } else { %>
+									<p class="text-muted">Зображення відсутнє</p>
+									<% } %>
+						</div>
+					</div>
+
+					<div class="card-footer d-flex align-items-center w-100">
+						<a href="/admin/news" class="btn btn-secondary">
+							← Повернутись
+						</a>
+						<div class="d-flex align-items-center ml-auto" style="gap: 12px;">
+							<a href="/admin/news/<%= news.id %>/edit" class="btn btn-success">
+								<i class="fas fa-edit"></i> Редагувати
+							</a>
+							<form action="/admin/news/<%= news.id %>" method="POST" onsubmit="return confirmDelete()">
+								<button type="submit" class="btn btn-danger">
+									<i class="fas fa-trash"></i> Видалити
+								</button>
+							</form>
+						</div>
+
+					</div>
+
+					<script>
+						function confirmDelete() {
+							return confirm('Ви впевнені, що хочете видалити цю новину? Цю дію не можна буде скасувати.');
+						}
+					</script>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>

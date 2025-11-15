@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<base href="/adminlte/">
+	<title>
+		<%= title %>
+	</title>
+	<link rel="stylesheet"
+		href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+	<link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
+	<link rel="stylesheet" href="css/all.min.css">
+	<link rel="stylesheet" href="css/adminlte.min.css">
+	<link rel="stylesheet" href="css/icheck-bootstrap.min.css">
+	<link rel="stylesheet" href="css/my.css">
+</head>
+
+<body class="hold-transition sidebar-mini text-sm">
+	<div class="wrapper">
+		<nav class="main-header navbar navbar-expand navbar-white navbar-light">
+			<ul class="navbar-nav">
+				<li class="nav-item">
+					<a class="nav-link" data-widget="pushmenu" data-enable-remember="true" href="#" role="button"><i
+							class="fas fa-bars"></i></a>
+				</li>
+			</ul>
+
+			<form class="form-inline ml-3" action="<%= ADMIN %>/search" method="get">
+				<div class="input-group input-group-sm">
+					<input class="form-control form-control-navbar" type="search" name="s" placeholder="Пошук статей"
+						aria-label="Search">
+					<div class="input-group-append">
+						<button class="btn btn-navbar" type="submit">
+							<i class="fas fa-search"></i>
+						</button>
+					</div>
+				</div>
+			</form>
+		</nav>
+
+		<aside class="main-sidebar sidebar-dark-primary elevation-4">
+			<a href="<%= PATH %>" class="brand-link" target="_blank">
+				<img src="img/AdminLTELogo.png" alt="AdminLTE Logo" class="brand-image img-circle elevation-3"
+					style="opacity: .8">
+				<span class="brand-text font-weight-light">AdminLTE 3</span>
+			</a>
+
+			<div class="sidebar">
+
+				<nav class="mt-2">
+					<ul class="nav nav-pills nav-sidebar flex-column nav-legacy" data-widget="treeview" role="menu"
+						data-accordion="true">
+						<li class="nav-item">
+							<a href="<%= ADMIN %>/" class="nav-link">
+								<i class="nav-icon fas fa-home"></i>
+								<p>Home</p>
+							</a>
+						</li>
+						<li class="nav-item">
+							<a href="#" class="nav-link">
+								<i class="nav-icon fas fa-layer-group"></i>
+								<p>
+									Категорії
+									<i class="right fas fa-angle-left"></i>
+								</p>
+							</a>
+							<ul class="nav nav-treeview">
+								<li class="nav-item">
+									<a href="<%= ADMIN %>/categories" class="nav-link">
+										<i class="far fa-circle nav-icon"></i>
+										<p>Список категорій</p>
+									</a>
+								</li>
+								<li class="nav-item">
+									<a href="<%= ADMIN %>/categories/new" class="nav-link">
+										<i class="far fa-circle nav-icon"></i>
+										<p>Додати категорію</p>
+									</a>
+								</li>
+							</ul>
+						</li>
+						<li class="nav-item">
+							<a href="#" class="nav-link">
+								<i class="nav-icon fas fa-file-alt"></i>
+								<p>
+									Статті
+									<i class="right fas fa-angle-left"></i>
+								</p>
+							</a>
+							<ul class="nav nav-treeview">
+								<li class="nav-item">
+									<a href="<%= ADMIN %>/posts" class="nav-link">
+										<i class="far fa-circle nav-icon"></i>
+										<p>Список статей</p>
+									</a>
+								</li>
+								<li class="nav-item">
+									<a href="<%= ADMIN %>/posts/new" class="nav-link">
+										<i class="far fa-circle nav-icon"></i>
+										<p>Додати статтю</p>
+									</a>
+								</li>
+							</ul>
+						</li>
+						<li class="nav-item">
+							<a href="#" class="nav-link">
+								<i class="nav-icon fas fa-tags"></i>
+								<p>
+									Теги
+									<i class="right fas fa-angle-left"></i>
+								</p>
+							</a>
+							<ul class="nav nav-treeview">
+								<li class="nav-item">
+									<a href="<%= ADMIN %>/tags" class="nav-link">
+										<i class="far fa-circle nav-icon"></i>
+										<p>Список тегів</p>
+									</a>
+								</li>
+								<li class="nav-item">
+									<a href="<%= ADMIN %>/tags/new" class="nav-link">
+										<i class="far fa-circle nav-icon"></i>
+										<p>Додати тег</p>
+									</a>
+								</li>
+							</ul>
+						</li>
+						<li class="nav-item">
+							<a href="#" class="nav-link">
+								<i class="nav-icon fas fa-users"></i>
+								<p>
+									Учасники команди
+									<i class="right fas fa-angle-left"></i>
+								</p>
+							</a>
+							<ul class="nav nav-treeview">
+								<li class="nav-item">
+									<a href="<%= ADMIN %>/users" class="nav-link">
+										<i class="far fa-circle nav-icon"></i>
+										<p>Список учасників команди</p>
+									</a>
+								</li>
+								<li class="nav-item">
+									<a href="<%= ADMIN %>/users/new" class="nav-link">
+										<i class="far fa-circle nav-icon"></i>
+										<p>Додати учасника команди</p>
+									</a>
+								</li>
+							</ul>
+						</li>
+						<li class="nav-item">
+							<a href="#" class="nav-link">
+								<i class="nav-icon fas fa-atom"></i>
+								<p>
+									Дослідження
+									<i class="right fas fa-angle-left"></i>
+								</p>
+							</a>
+							<ul class="nav nav-treeview">
+								<li class="nav-item">
+									<a href="<%= ADMIN %>/research" class="nav-link">
+										<i class="far fa-circle nav-icon"></i>
+										<p>Список досліджень</p>
+									</a>
+								</li>
+								<li class="nav-item">
+									<a href="<%= ADMIN %>/research/new" class="nav-link">
+										<i class="far fa-circle nav-icon"></i>
+										<p>Додати дослідження</p>
+									</a>
+								</li>
+							</ul>
+						</li>
+						<li class="nav-item">
+							<a href="#" class="nav-link">
+								<i class="nav-icon fas fa-newspaper"></i>
+								<p>
+									Новини
+									<i class="right fas fa-angle-left"></i>
+								</p>
+							</a>
+							<ul class="nav nav-treeview">
+								<li class="nav-item">
+									<a href="<%= ADMIN %>/news" class="nav-link">
+										<i class="far fa-circle nav-icon"></i>
+										<p>Список новин</p>
+									</a>
+								</li>
+								<li class="nav-item">
+									<a href="<%= ADMIN %>/news/new" class="nav-link">
+										<i class="far fa-circle nav-icon"></i>
+										<p>Додати новину</p>
+									</a>
+								</li>
+							</ul>
+						</li>
+					</ul>
+				</nav>
+			</div>
+		</aside>
+
+		<div class="content-wrapper">
+			<%- include('../partials/content', { content: body }) %>
+		</div>
+
+		<footer class="main-footer">
+			<div class="float-right d-none d-sm-block">
+				<b>Version</b> 3.1.0-rc
+			</div>
+			<strong>Copyright &copy; 2014-2025 <a href="https://adminlte.io">AdminLTE.io</a>.</strong> All rights reserved.
+		</footer>
+
+		<aside class="control-sidebar control-sidebar-dark">
+			<!-- Control sidebar content goes here -->
+		</aside>
+	</div>
+
+	<script>
+		var path = '<%= PATH %>',
+			adminpath = '<%= ADMIN %>';
+	</script>
+
+	<script src="/js/jquery.min.js"></script>
+	<script src="/js/ajaxupload.js"></script>
+	<script src="js/bootstrap.bundle.min.js"></script>
+	<script src="/js/jquery.validate.min.js"></script>
+	<script src="js/adminlte.min.js"></script>
+	<script src="js/demo.js"></script>
+	<script src="js/my.js"></script>
+</body>
+
+</html>

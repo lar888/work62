@@ -1,0 +1,70 @@
+<aside class="sidebar">
+	<% if (isPostsPage) { %>
+		<!-- === Search (React-like, live with debounce) === -->
+		<div class="sidebar__section">
+			<input type="text" id="sidebar-search" placeholder="Search posts..."
+				value="<%= typeof search !== 'undefined' ? search : '' %>" class="sidebar__search-input" />
+		</div>
+
+		<div class="sidebar__divider"></div>
+		<% } %>
+
+			<!-- === Categories === -->
+			<div class="sidebar__section sidebar__section--categories">
+				<h3 class="sidebar__title">Categories</h3>
+				<ul class="sidebar__list">
+					<li>
+						<a href="/posts"
+							class="sidebar__item sidebar__link <%= !category && !year && !tag && !search ? 'sidebar__item--active' : '' %>">
+							All
+						</a>
+					</li>
+
+					<% categories.forEach(cat=> { %>
+						<li>
+							<a href="/posts?category=<%= encodeURIComponent(cat.alias) %>"
+								class="sidebar__item sidebar__link <%= category === cat.alias ? 'sidebar__item--active' : '' %>">
+								<%= cat.title %>
+							</a>
+						</li>
+						<% }) %>
+				</ul>
+			</div>
+
+			<div class="sidebar__divider"></div>
+
+			<!-- === Years === -->
+			<div class="sidebar__section sidebar__section--years">
+				<h3 class="sidebar__title">Years</h3>
+				<ul class="sidebar__list sidebar__list--inline">
+					<% years.forEach(yr=> { %>
+						<li>
+							<a href="/posts?year=<%= yr %>"
+								class="sidebar__item sidebar__link <%= Number(year) === yr ? 'sidebar__item--active' : '' %>">
+								<%= yr %>
+							</a>
+						</li>
+						<% }) %>
+				</ul>
+			</div>
+
+			<div class="sidebar__divider"></div>
+
+			<!-- === Tags === -->
+			<div class="sidebar__section sidebar__section--tags">
+				<h3 class="sidebar__title">Tags</h3>
+				<ul class="sidebar__list sidebar__list--inline">
+					<% tags.forEach(tagItem=> { %>
+						<li>
+							<a href="/posts?tag=<%= encodeURIComponent(tagItem.alias) %>"
+								class="sidebar__item sidebar__link <%= tag === tagItem.alias ? 'sidebar__item--active' : '' %>">
+								<%= tagItem.title %>
+							</a>
+						</li>
+						<% }) %>
+				</ul>
+			</div>
+</aside>
+
+<!-- === Live search logic with debounce === -->
+<%- sidebarSearchScript %>

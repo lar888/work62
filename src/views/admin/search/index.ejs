@@ -1,0 +1,71 @@
+<section class="content-header">
+	<div class="container-fluid">
+		<h1>Пошук статей</h1>
+		<p class="text-muted">Запит: "<%= query %>"</p>
+	</div>
+</section>
+
+<section class="content">
+	<div class="container-fluid">
+
+		<% if (error) { %>
+			<div class="alert alert-warning">
+				<%= error %>
+			</div>
+			<% } %>
+
+				<% if (results.length===0 && !error) { %>
+					<div class="alert alert-info">Нічого не знайдено.</div>
+					<% } %>
+
+						<% if (results.length> 0) { %>
+							<div class="card">
+								<div class="card-header">
+									<h3 class="card-title">Результати: <%= results.length %>
+									</h3>
+								</div>
+
+								<div class="card-body table-responsive p-0">
+									<table class="table table-hover text-nowrap">
+										<thead>
+											<tr>
+												<th>ID</th>
+												<th>Назва</th>
+												<th>Категорія</th>
+												<th>Рік</th>
+												<th></th>
+											</tr>
+										</thead>
+										<tbody>
+											<% results.forEach(post=> { %>
+												<tr>
+													<td>
+														<%= post.id %>
+													</td>
+													<td>
+														<%= post.title %>
+													</td>
+													<td>
+														<%= post.category || '-' %>
+													</td>
+													<td>
+														<%= post.year %>
+													</td>
+													<td>
+														<a href="/admin/posts/<%= post.id %>/edit" class="btn btn-sm btn-success mr-2">
+															<i class="fas fa-edit"></i>
+														</a>
+														<a href="/admin/posts/<%= post.id %>" class="btn btn-sm btn-info">
+															<i class="fas fa-eye"></i>
+														</a>
+													</td>
+												</tr>
+												<% }) %>
+										</tbody>
+									</table>
+								</div>
+							</div>
+							<% } %>
+
+	</div>
+</section>

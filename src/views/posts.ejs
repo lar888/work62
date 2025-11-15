@@ -1,0 +1,46 @@
+<h1>Publications</h1>
+
+<div class="posts-container">
+	<% if (posts && posts.length> 0) { %>
+		<ul class="posts-list">
+			<% posts.forEach(post=> { %>
+				<li class="post-item">
+					<% if (post.image) { %>
+						<img class="post-item__image" src="<%= post.image %>" alt="<%= post.title %>" />
+						<% } %>
+
+							<div class="post-item__content">
+								<h2 class="post-item__title">
+									<%= post.title %>
+								</h2>
+								<p class="post-item__description">
+									<%= post.description %>
+								</p>
+
+								<div class="post-item__meta">
+									<span class="post-item__category">
+										<%= post.category %>
+									</span>
+									<span class="post-item__dot">•</span>
+									<span class="post-item__year">
+										<%= post.year %>
+									</span>
+								</div>
+
+								<% if (post.tags && post.tags.length> 0) { %>
+									<div class="post-item__tags">
+										<% post.tags.forEach(tag=> { %>
+											<a href="/posts?tag=<%= encodeURIComponent(tag.alias) %>" class="post-item__tag">
+												#<%= tag.title %>
+											</a>
+											<% }) %>
+									</div>
+									<% } %>
+							</div>
+				</li>
+				<% }) %>
+		</ul>
+		<% } else { %>
+			<p class="info-text">No posts found.</p>
+			<% } %>
+</div>

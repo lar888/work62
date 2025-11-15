@@ -1,0 +1,29 @@
+<h1>Funding</h1>
+
+<div class="funding-section">
+	<p class="funding-intro">
+		<strong>
+			Our research is made possible through generous support
+		</strong>
+		from national and international funding agencies. We gratefully
+		acknowledge the following institutions for their
+		<em>continued investment in biophysical research.</em>
+	</p>
+
+	<div class="funding-logos">
+		<% const fundingSources=[ { id: 1, name: 'National Science Foundation (NSF)' , logo: '/images/NSF_logo.png' ,
+			url: 'https://www.nsf.gov/' }, { id: 2, name: 'European Research Council (ERC)' , logo: '/images/ERC_logo.png' ,
+			url: 'https://erc.europa.eu/' }, { id: 3, name: 'European Commission' , logo: '/images/logo-ec--en.svg' ,
+			url: 'https://ec.europa.eu/' }, { id: 4, name: 'National Institutes of Health (NIH)' ,
+			logo: '/images/nih_logo.png' , url: 'https://www.nih.gov/' } ] %>
+
+			<% fundingSources.forEach(source=> { %>
+				<a href="<%= source.url %>" target="_blank" rel="noopener noreferrer" class="funding-logo">
+					<img src="<%= source.logo %>" alt="<%= source.name %>" />
+					<p>
+						<%= source.name %>
+					</p>
+				</a>
+				<% }) %>
+	</div>
+</div>

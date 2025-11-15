@@ -1,0 +1,22 @@
+<h1>News</h1>
+
+<div class="news-container">
+	<% if (newsData && newsData.length> 0) { %>
+		<% newsData.forEach(news=> { %>
+			<div class="news-card">
+				<img src="<%= news.image %>" alt="News" class="news-card__image" />
+				<div class="news-card__content">
+					<p class="news-card__date">
+						<i class="fa-regular fa-calendar-alt news-card__icon"></i>
+						<%= new Date(news.date).toLocaleDateString('en-GB', { year: 'numeric' , month: 'long' , day: 'numeric' }) %>
+					</p>
+					<p class="news-card__description">
+						<%= news.description %>
+					</p>
+				</div>
+			</div>
+			<% }) %>
+				<% } else { %>
+					<p class="info-text">No news available.</p>
+					<% } %>
+</div>

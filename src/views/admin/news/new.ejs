@@ -1,0 +1,82 @@
+<section class="content-header">
+	<div class="container-fluid">
+		<div class="row mb-2">
+			<div class="col-sm-6">
+				<h1>Нова новина</h1>
+			</div>
+			<div class="col-sm-6">
+				<ol class="breadcrumb float-sm-right">
+					<li class="breadcrumb-item"><a href="/admin">Головна</a></li>
+					<li class="breadcrumb-item"><a href="/admin/news">Список новин</a></li>
+					<li class="breadcrumb-item active">Нова новина</li>
+				</ol>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section class="content">
+	<div class="container-fluid">
+		<div class="row">
+			<div class="col-md-12">
+				<div class="card">
+
+					<!-- ✅ fixed form action and enctype -->
+					<form action="/admin/news" method="POST" id="formValidate">
+						<div class="card-body">
+
+							<!-- Назва -->
+							<div class="form-group">
+								<label for="date">Дата</label>
+								<input type="text" name="date" class="form-control" id="date" placeholder="Дата"
+									value="<%= news?.date || '' %>" required>
+							</div>
+
+							<!-- Опис -->
+							<div class="form-group">
+								<label for="description">Опис</label>
+								<textarea name="description" class="form-control" id="description" placeholder="Опис ..." rows="3"
+									required><%= news?.description || '' %></textarea>
+							</div>
+
+							<!-- Завантаження зображення (AjaxUpload) -->
+							<div class="form-group">
+								<div class="row">
+									<div class="col-md-4">
+										<div class="card card-danger file-upload">
+											<div class="card-header">
+												<h3 class="card-title">Базове зображення</h3>
+											</div>
+											<div class="card-body text-center">
+												<div id="single" class="btn btn-success" data-url="/news/add-image" data-name="single">
+													Вибрати файл
+												</div>
+												<p><small>Рекомендовані розміри: 640x480</small></p>
+												<div class="single">
+													<% if (news?.image) { %>
+														<img src="<%= news.image %>" alt="" style="max-height: 150px; cursor: pointer;">
+														<% } %>
+												</div>
+											</div>
+											<div class="overlay">
+												<i class="fas fa-2x fa-sync-alt fa-spin"></i>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<!-- ✅ Hidden field to store uploaded file name -->
+						<input type="hidden" name="image" id="image" />
+
+						<div class="card-footer">
+							<button type="submit" class="btn btn-success">Додати</button>
+						</div>
+					</form>
+
+				</div>
+			</div>
+		</div>
+	</div>
+</section>

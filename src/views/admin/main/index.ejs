@@ -1,0 +1,130 @@
+<section class="content-header">
+	<div class="container-fluid">
+		<div class="row mb-2">
+			<div class="col-sm-6">
+				<h1>Панель управління</h1>
+			</div>
+			<div class="col-sm-6">
+				<ol class="breadcrumb float-sm-right">
+					<li class="breadcrumb-item"><a href="/admin">Головна</a></li>
+				</ol>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section class="content">
+	<div class="container-fluid">
+		<div class="row">
+
+			<!-- Posts -->
+			<div class="col-lg-3 col-6">
+				<div class="small-box bg-success">
+					<div class="inner">
+						<h3>
+							<%= countPosts %>
+						</h3>
+						<p>Posts</p>
+					</div>
+					<div class="icon">
+						<i class="ion ion-document-text"></i>
+					</div>
+					<a href="/admin/posts" class="small-box-footer">
+						More info <i class="fas fa-arrow-circle-right"></i>
+					</a>
+				</div>
+			</div>
+
+			<!-- Categories -->
+			<div class="col-lg-3 col-6">
+				<div class="small-box bg-danger">
+					<div class="inner">
+						<h3>
+							<%= countCategories %>
+						</h3>
+						<p>Categories</p>
+					</div>
+					<div class="icon">
+						<i class="ion ion-grid"></i>
+					</div>
+					<a href="/admin/categories" class="small-box-footer">
+						More info <i class="fas fa-arrow-circle-right"></i>
+					</a>
+				</div>
+			</div>
+
+			<!-- Tags -->
+			<div class="col-lg-3 col-6">
+				<div class="small-box bg-info">
+					<div class="inner">
+						<h3>
+							<%= countTags %>
+						</h3>
+						<p>Tags</p>
+					</div>
+					<div class="icon">
+						<i class="ion ion-pricetags"></i>
+					</div>
+					<a href="/admin/tags" class="small-box-footer">
+						More info <i class="fas fa-arrow-circle-right"></i>
+					</a>
+				</div>
+			</div>
+
+			<!-- Users -->
+			<div class="col-lg-3 col-6">
+				<div class="small-box bg-warning">
+					<div class="inner">
+						<h3>
+							<%= countUsers %>
+						</h3>
+						<p>Users</p>
+					</div>
+					<div class="icon">
+						<i class="ion ion-person"></i>
+					</div>
+					<a href="/admin/users" class="small-box-footer">
+						More info <i class="fas fa-arrow-circle-right"></i>
+					</a>
+				</div>
+			</div>
+
+			<!-- Research -->
+			<div class="col-lg-3 col-6">
+				<div class="small-box bg-primary">
+					<div class="inner">
+						<h3>
+							<%= countResearch %>
+						</h3>
+						<p>Research</p>
+					</div>
+					<div class="icon">
+						<i class="ion ion-ios-pulse"></i>
+					</div>
+					<a href="/admin/research" class="small-box-footer">
+						More info <i class="fas fa-arrow-circle-right"></i>
+					</a>
+				</div>
+			</div>
+
+			<!-- News -->
+			<div class="col-lg-3 col-6">
+				<div class="small-box bg-secondary">
+					<div class="inner">
+						<h3>
+							<%= countNews %>
+						</h3>
+						<p>News</p>
+					</div>
+					<div class="icon">
+						<i class="ion ion-speakerphone"></i>
+					</div>
+					<a href="/admin/news" class="small-box-footer">
+						More info <i class="fas fa-arrow-circle-right"></i>
+					</a>
+				</div>
+			</div>
+
+		</div>
+	</div>
+</section>

@@ -1,0 +1,91 @@
+<%- include('partials/header', { title: title }) %>
+
+	<body>
+		<%- include('partials/navbar') %>
+
+			<div class="container">
+				<section class="hero">
+					<div class="hero__overlay">
+						<div class="hero__content">
+							<h1 class="hero__title">
+								Biophysics: Modeling Proteins and Macromolecules
+							</h1>
+							<p class="hero__subtitle">
+								Exploring the molecular mechanisms that power life —
+								<br />
+								from electron transfer to antibiotic resistance and bio-inspired
+								catalysis.
+							</p>
+						</div>
+					</div>
+				</section>
+
+				<section class="home-intro container">
+					<h2>Our Research</h2>
+					<p class="highlight-text">
+						We explore the molecular foundations of life's energy systems,
+						focusing on how proteins control the movement of electrons and
+						protons, interact with antibiotics, and drive key biochemical
+						reactions. Our research spans from uncovering the mechanisms of charge
+						transfer in proteins and dissecting the molecular basis of antibiotic
+						action and resistance, to engineering bacterial hydrogenases as robust
+						biocatalysts for clean energy applications. At the core of these
+						efforts is a broader quest to understand how living cells convert and
+						manage energy, revealing the fundamental principles that sustain
+						biological function and inspire innovative solutions in medicine and
+						renewable energy.
+					</p>
+				</section>
+
+				<section class="home-posts">
+					<h2>Selected Publications</h2>
+
+					<ul class="posts-list">
+						<% if (selectedPublications && selectedPublications.length> 0) { %>
+							<% selectedPublications.forEach(post=> { %>
+								<li class="post-item">
+									<% if (post.image) { %>
+										<img class="post-item__image" src="<%= post.image %>" alt="<%= post.title %>" />
+										<% } %>
+
+											<div class="post-item__content">
+												<h2 class="post-item__title">
+													<%= post.title %>
+												</h2>
+												<p class="post-item__description">
+													<%= post.description %>
+												</p>
+
+												<div class="post-item__meta">
+													<% if (post.category) { %>
+														<span class="post-item__category">
+															<%= post.category %>
+														</span>
+														<span class="post-item__dot">•</span>
+														<% } %>
+															<span class="post-item__year">
+																<%= post.year %>
+															</span>
+												</div>
+
+												<% if (post.tags && post.tags.length> 0) { %>
+													<div class="post-item__tags">
+														<% post.tags.forEach(tag=> { %>
+															<a href="/posts?tag=<%= encodeURIComponent(tag.alias) %>" class="post-item__tag">
+																#<%= tag.title %>
+															</a>
+															<% }) %>
+													</div>
+													<% } %>
+											</div>
+								</li>
+								<% }) %>
+									<% } else { %>
+										<p>No selected publications available at the moment.</p>
+										<% } %>
+					</ul>
+				</section>
+			</div>
+	</body>
+
+	</html>

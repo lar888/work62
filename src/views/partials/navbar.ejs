@@ -1,0 +1,67 @@
+<nav class="navbar">
+	<div class="navbar__container">
+		<!-- === BRAND === -->
+		<a href="/" class="navbar__brand">MySite</a>
+
+		<!-- === BURGER TOGGLE === -->
+		<button class="navbar__toggle" id="navbarToggle" aria-label="Toggle menu">
+			<i class="fa fa-bars navbar__icon" id="menuIcon"></i>
+		</button>
+
+		<!-- === MENU === -->
+		<ul class="navbar__list" id="navbarMenu">
+			<% navigationRoutes.forEach(route=> { %>
+				<li class="navbar__item">
+					<a href="<%= route.path %>" class="navbar__link">
+						<%= route.label %>
+					</a>
+				</li>
+				<% }) %>
+
+					<% if (isLoggedIn) { %>
+						<li class="navbar__item"><a href="/admin" class="navbar__link">Admin</a></li>
+						<li class="navbar__item"><a href="/logout" class="navbar__link">Logout</a></li>
+						<% } else { %>
+							<li class="navbar__item" id="loginItem">
+								<button type="button" class="navbar__link" id="loginBtn">Login</button>
+							</li>
+							<% } %>
+		</ul>
+	</div>
+
+	<div class="navbar__overlay" id="navbarOverlay"></div>
+</nav>
+
+<!-- === INCLUDE LOGIN MODAL === -->
+<%- include('adminLoginModal') %>
+
+	<script>
+		document.addEventListener('DOMContentLoaded', () => {
+			const toggleBtn = document.getElementById('navbarToggle')
+			const menu = document.getElementById('navbarMenu')
+			const overlay = document.getElementById('navbarOverlay')
+			const menuIcon = document.getElementById('menuIcon')
+
+			const toggleMenu = () => {
+				const isOpen = menu.classList.toggle('open')
+				overlay.classList.toggle('open', isOpen)
+				menuIcon.classList.toggle('fa-bars', !isOpen)
+				menuIcon.classList.toggle('fa-times', isOpen)
+			}
+
+			const closeMenu = () => {
+				menu.classList.remove('open')
+				overlay.classList.remove('open')
+				menuIcon.classList.add('fa-bars')
+				menuIcon.classList.remove('fa-times')
+			}
+
+			toggleBtn.addEventListener('click', toggleMenu)
+			overlay.addEventListener('click', closeMenu)
+
+			// Optional: close menu when clicking any nav link
+			document.querySelectorAll('.navbar__link').forEach(link => {
+				link.addEventListener('click', closeMenu)
+			})
+		})
+	</script>

@@ -1,0 +1,111 @@
+<section class="content-header">
+	<div class="container-fluid">
+		<div class="row mb-2">
+			<div class="col-sm-6">
+				<h1>
+					<%= post.title %>
+				</h1>
+			</div>
+			<div class="col-sm-6">
+				<ol class="breadcrumb float-sm-right">
+					<li class="breadcrumb-item"><a href="/admin">Головна</a></li>
+					<li class="breadcrumb-item"><a href="/admin/posts">Список статей</a></li>
+					<li class="breadcrumb-item active">
+						<%= post.title %>
+					</li>
+				</ol>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section class="content">
+	<div class="container-fluid">
+		<div class="row">
+			<div class="col-md-12">
+				<div class="card">
+					<div class="card-body">
+
+						<!-- Назва -->
+						<div class="form-group">
+							<label>Назва</label>
+							<input type="text" class="form-control" value="<%= post.title %>" readonly>
+						</div>
+
+						<!-- Категорія -->
+						<div class="form-group">
+							<label>Категорія</label>
+							<input type="text" class="form-control" value="<%= post.category || '-' %>" readonly>
+						</div>
+
+						<!-- Теги -->
+						<div class="form-group">
+							<label>Теги</label>
+							<input type="text" class="form-control" value="<%= post.tags.map(tag => tag.title).join(', ') || '-' %>"
+								readonly>
+						</div>
+
+						<!-- Опис -->
+						<div class="form-group">
+							<label>Опис</label>
+							<textarea class="form-control" rows="5" readonly><%= post.description %></textarea>
+						</div>
+
+						<!-- Зображення -->
+						<div class="form-group">
+							<label>Зображення</label>
+							<% if (post.image) { %>
+								<div class="mt-2">
+									<img src="<%= post.image %>" alt="<%= post.title %>" style="max-height: 200px; border-radius: 8px;">
+								</div>
+								<% } else { %>
+									<p class="text-muted">Зображення відсутнє</p>
+									<% } %>
+						</div>
+
+						<!-- Рік -->
+						<div class="form-group">
+							<label>Рік написання</label>
+							<input type="number" class="form-control" value="<%= post.year %>" readonly>
+						</div>
+
+						<!-- Обране -->
+						<div class="form-group">
+							<label>Обране</label>
+							<input type="text" class="form-control" value="<%= post.selected ? 'Так' : 'Ні' %>" readonly>
+						</div>
+
+					</div>
+
+					<div class="card-footer d-flex align-items-center w-100">
+
+						<!-- Left-aligned button -->
+						<a href="/admin/posts" class="btn btn-secondary">
+							← Повернутись
+						</a>
+
+						<!-- Right-aligned buttons -->
+						<div class="d-flex align-items-center ml-auto" style="gap: 12px;">
+							<a href="/admin/posts/<%= post.id %>/edit" class="btn btn-success">
+								<i class="fas fa-edit"></i> Редагувати
+							</a>
+
+							<form action="/admin/posts/<%= post.id %>" method="POST" onsubmit="return confirmDelete()">
+								<button type="submit" class="btn btn-danger">
+									<i class="fas fa-trash"></i> Видалити
+								</button>
+							</form>
+						</div>
+
+					</div>
+
+					<script>
+						function confirmDelete() {
+							return confirm('Ви впевнені, що хочете видалити цю статтю? Цю дію не можна буде скасувати.');
+						}
+					</script>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>

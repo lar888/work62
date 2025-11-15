@@ -1,0 +1,16 @@
+<%- include('../partials/header', { title }) %>
+
+	<body>
+		<%- include('../partials/navbar') %>
+			<div class="container">
+				<div class="page-layout">
+					<%- include('../partials/sidebar', { categories, years, tags }) %>
+
+						<main class="main-content">
+							<%- include('../partials/content', { content: body }) %>
+						</main>
+				</div>
+			</div>
+	</body>
+
+	</html>

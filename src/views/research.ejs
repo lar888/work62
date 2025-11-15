@@ -1,0 +1,22 @@
+<h1>Research</h1>
+
+<div class="research-container">
+	<% if (researchData && researchData.length> 0) { %>
+		<% researchData.forEach((topic, index)=> { %>
+			<div class="research-card <%= index % 2 === 1 ? 'research-card--reverse' : '' %>">
+				<img src="<%= topic.image %>" alt="<%= topic.title %>" class="research-card__image" />
+
+				<div class="research-card__content">
+					<h2 class="research-card__title">
+						<%= topic.title %>
+					</h2>
+					<p class="research-card__description">
+						<%= topic.description %>
+					</p>
+				</div>
+			</div>
+			<% }) %>
+				<% } else { %>
+					<p class="info-text">No research topics found.</p>
+					<% } %>
+</div>

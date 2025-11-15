@@ -1,0 +1,24 @@
+<h1>The Team</h1>
+
+<div class="users-container">
+	<% if (users && users.length> 0) { %>
+		<% users.forEach(user=> { %>
+			<div class="user-card">
+				<% if (user.image) { %>
+					<img src="<%= user.image %>" alt="<%= user.member %>" class="user-card__image" />
+					<% } %>
+
+						<div class="user-card__content">
+							<h2 class="user-card__name">
+								<%= user.member %>
+							</h2>
+							<p class="user-card__description">
+								<%= user.description %>
+							</p>
+						</div>
+			</div>
+			<% }) %>
+				<% } else { %>
+					<p class="info-text">No users found.</p>
+					<% } %>
+</div>

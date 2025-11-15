@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8" />
+	<title>500 – Server Error</title>
+	<link rel="stylesheet" href="/css/styles.css" />
+</head>
+
+<body>
+	<%- include('partials/navbar.ejs') %>
+
+		<main class="container">
+			<h1 class="error-page">500 – Server Error</h1>
+			<p>Something went wrong on our end. Please try again later.</p>
+
+			<% if (process.env.NODE_ENV==='development' ) { %>
+				<div class="error-box">
+					<strong>Debug info:</strong>
+
+					<% if (typeof requestedPath !=='undefined' || req?.originalUrl) { %>
+						<p><b>Path:</b>
+							<%= requestedPath || req?.originalUrl %>
+						</p>
+						<% } %>
+
+							<% if (typeof error !=='undefined' || typeof errorMessage !=='undefined' ) { %>
+								<p><b>Message:</b>
+									<%= errorMessage || error || 'No error message provided' %>
+								</p>
+								<% } %>
+
+									<% if (typeof stack !=='undefined' && stack) { %>
+										<pre><%= stack %></pre>
+										<% } %>
+				</div>
+				<% } %>
+
+					<a href="/" class="btn">Back to Home</a>
+		</main>
+</body>
+
+</html>

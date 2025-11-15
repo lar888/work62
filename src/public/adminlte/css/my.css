@@ -1,0 +1,79 @@
+.navbar-nav img {
+  vertical-align: sub;
+}
+.navbar-nav .dropdown-menu {
+  min-width: unset;
+}
+
+.list-group.list-group-root .list-group-item {
+  border-width: 1px 1px 0 1px;
+}
+.list-group.list-group-root:last-child {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.125);
+}
+.list-group.list-group-root > .list-group > p > .list-group-item {
+  padding-left: 30px;
+}
+.list-group.list-group-root > .list-group > .list-group > p > .list-group-item {
+  padding-left: 45px;
+}
+.list-group.list-group-root
+  > .list-group
+  > .list-group
+  .list-group
+  > p
+  > .list-group-item {
+  padding-left: 60px;
+}
+.list-group.list-group-root
+  > .list-group
+  > .list-group
+  .list-group
+  .list-group
+  > p
+  > .list-group-item {
+  padding-left: 75px;
+}
+.item-p {
+  margin: 0;
+  position: relative;
+}
+.item-p > span {
+  position: absolute;
+  right: 10px;
+  top: 15px;
+}
+.list-group-item:hover {
+  background-color: rgba(0, 0, 0, 0.075);
+}
+
+.form-control {
+  font-size: 0.875rem;
+}
+
+.ck-editor__editable_inline {
+  min-height: 300px;
+}
+
+.card .overlay {
+  display: none;
+}
+
+.comment-text {
+  word-break: break-all;
+  overflow-wrap: break-word;
+}
+
+.no-articles {
+  font-size: 1rem;
+}
+
+.card-footer .btn {
+  min-width: 130px;
+}
+
+@media only screen and (max-width: 450px) {
+  .navbar-nav span {
+    display: none;
+  }
+}

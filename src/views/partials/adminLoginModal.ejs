@@ -1,0 +1,129 @@
+<!-- ========================= -->
+<!-- Admin Login Modal -->
+<!-- ========================= -->
+<div class="modal-overlay" id="modalOverlay" style="display: none;">
+	<div class="modal">
+		<span class="modal__close" id="closeModal">&times;</span>
+
+		<div class="modal__content">
+			<div class="modal__body">
+				<h2 class="modal__title">Admin Login</h2>
+
+				<form id="loginForm" class="modal__form">
+					<div class="form-group">
+						<label for="username" class="form-label">Username</label>
+						<input id="username" name="username" type="text" class="form-control" placeholder="Enter your username"
+							required />
+					</div>
+
+					<div class="form-group">
+						<label for="password" class="form-label">Password</label>
+						<input id="password" name="password" type="password" class="form-control" placeholder="Enter your password"
+							required />
+					</div>
+
+					<p class="error-text" id="errorText" style="display: none; color: #884444; font-weight: 500;"></p>
+
+					<div class="modal__actions">
+						<button type="button" class="modal__btn--cancel" id="cancelBtn">Cancel</button>
+						<button type="submit" class="modal__btn--confirm">Login</button>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script>
+	const modalOverlay = document.getElementById('modalOverlay');
+	const loginBtn = document.getElementById('loginBtn');
+	const closeModal = document.getElementById('closeModal');
+	const cancelBtn = document.getElementById('cancelBtn');
+	const loginForm = document.getElementById('loginForm');
+	const errorText = document.getElementById('errorText');
+	const loginItem = document.getElementById('loginItem');
+	const menu = document.getElementById('navbarMenu');
+
+	const showModal = () => (modalOverlay.style.display = 'flex');
+	const hideModal = () => {
+		modalOverlay.style.display = 'none';
+		errorText.style.display = 'none';
+		loginForm.reset();
+	};
+
+	if (loginBtn) loginBtn.addEventListener('click', (e) => { e.preventDefault(); showModal(); });
+	closeModal.addEventListener('click', hideModal);
+	cancelBtn.addEventListener('click', hideModal);
+	modalOverlay.addEventListener('click', (e) => { if (e.target === modalOverlay) hideModal(); });
+
+	loginForm.addEventListener('submit', (e) => {
+		e.preventDefault();
+		const username = loginForm.username.value.trim();
+		const password = loginForm.password.value.trim();
+
+		if (username === 'admin' && password === '12345') {
+			hideModal();
+			handleLoginSuccess();
+		} else {
+			errorText.textContent = 'Invalid username or password.';
+			errorText.style.display = 'block';
+		}
+	});
+
+	// === When login is successful ===
+	function handleLoginSuccess() {
+		localStorage.setItem('isLoggedIn', 'true');
+		updateMenuForLogin();
+	}
+
+	// === When logging out ===
+	function handleLogout(e) {
+		e.preventDefault();
+		localStorage.removeItem('isLoggedIn');
+		updateMenuForLogout();
+	}
+
+	// === Render menu items for logged-in state ===
+	function updateMenuForLogin() {
+		if (loginItem) loginItem.style.display = 'none';
+
+		// Avoid duplicates if already added
+		if (!document.getElementById('adminItem')) {
+			const adminLi = document.createElement('li');
+			adminLi.className = 'navbar__item';
+			adminLi.id = 'adminItem';
+			adminLi.innerHTML = '<a href="/admin" class="navbar__link">Admin</a>';
+			menu.appendChild(adminLi);
+		}
+
+		if (!document.getElementById('logoutItem')) {
+			const logoutLi = document.createElement('li');
+			logoutLi.className = 'navbar__item';
+			logoutLi.id = 'logoutItem';
+			logoutLi.innerHTML = '<a href="#" class="navbar__link" id="logoutBtn">Logout</a>';
+			menu.appendChild(logoutLi);
+
+			const logoutBtn = logoutLi.querySelector('#logoutBtn');
+			logoutBtn.addEventListener('click', handleLogout);
+		}
+	}
+
+	// === Render menu items for logged-out state ===
+	function updateMenuForLogout() {
+		document.getElementById('adminItem')?.remove();
+		document.getElementById('logoutItem')?.remove();
+		if (loginItem) loginItem.style.display = 'list-item';
+	}
+
+	// === Restore menu state on reload ===
+	function restoreLoginState() {
+		const loggedIn = localStorage.getItem('isLoggedIn') === 'true';
+		if (loggedIn) {
+			updateMenuForLogin();
+		} else {
+			updateMenuForLogout();
+		}
+	}
+
+	document.addEventListener('DOMContentLoaded', restoreLoginState);
+</script>

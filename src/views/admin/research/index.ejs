@@ -1,0 +1,78 @@
+<section class="content-header">
+	<div class="container-fluid">
+		<div class="row mb-2">
+			<div class="col-sm-6">
+				<h1>Список досліджень</h1>
+			</div>
+			<div class="col-sm-6">
+				<ol class="breadcrumb float-sm-right">
+					<li class="breadcrumb-item"><a href="/admin">Головна</a></li>
+					<li class="breadcrumb-item active">Список досліджень</li>
+				</ol>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section class="content">
+	<div class="container-fluid">
+		<div class="row">
+			<div class="col-md-12">
+				<div class="card">
+					<div class="card-body table-responsive p-0">
+						<table class="table table-bordered table-hover">
+							<thead>
+								<tr>
+									<th>ID</th>
+									<th>Назва</th>
+									<th>Дії</th>
+								</tr>
+							</thead>
+							<tbody>
+								<% if (research && research.length> 0) { %>
+									<% research.forEach(r=> { %>
+										<tr>
+											<td>
+												<%= r.id %>
+											</td>
+											<td>
+												<%= r.title %>
+											</td>
+											<td>
+												<!-- View -->
+												<a href="/admin/research/<%= r.id %>" class="mr-2">
+													<i class="fa fa-eye text-primary"></i>
+												</a>
+
+												<!-- Edit -->
+												<a href="/admin/research/<%= r.id %>/edit" class="mr-2">
+													<i class="fa fa-fw fa-edit"></i>
+												</a>
+
+												<!-- Delete -->
+												<form action="/admin/research/<%= r.id %>?_method=DELETE" method="POST" style="display:inline;"
+													onsubmit="return confirm('Ви впевнені, що хочете видалити це дослідження?')">
+
+													<button type="submit" class="btn btn-link p-0 delete-btn">
+														<i class="fas fa-times text-danger"></i>
+													</button>
+												</form>
+											</td>
+
+										</tr>
+										<% }) %>
+											<% } else { %>
+												<tr>
+													<td colspan="4" class="text-center text-muted">
+														Немає досліджень
+													</td>
+												</tr>
+												<% } %>
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
